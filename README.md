@@ -1,5 +1,7 @@
 # Ralph Template
 
+![Maintenance: Unmaintained](https://img.shields.io/badge/Maintenance-Unmaintained-lightgrey)
+
 > **Archived · Unmaintained** — I’ve retired this template and kept the implementation here for reference. I don’t plan to release updates or security fixes.
 
 I built this template to run Claude Code autonomously, one task at a time. Each iteration starts a fresh process and picks up where the previous one left off using a specification, a checklist and a progress log.
