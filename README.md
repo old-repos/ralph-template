@@ -1,6 +1,16 @@
 # Ralph Template
 
-A reusable scaffolding for autonomous development loops using the **Ralph Loop** pattern—repeatedly invoking AI agents (like Claude Code) in non-interactive mode against a persistent context until completion.
+> **Archived · Unmaintained** — I’ve retired this template and kept the implementation here for reference. I don’t plan to release updates or security fixes.
+
+I built this template to run Claude Code autonomously, one task at a time. Each iteration starts a fresh process and picks up where the previous one left off using a specification, a checklist and a progress log.
+
+## What I learned
+
+The part I kept was writing down the goal, the plan and what counts as done. That made it easy to resume work and review decisions.
+
+The trade-off was starting each task from scratch. A fresh session helped limit context drift, but the agent had to reread the same instructions and rediscover parts of the codebase. For closely related tasks, that felt expensive in tokens.
+
+I now use [OpenSpec](https://github.com/Fission-AI/OpenSpec) to plan changes and work through related tasks interactively in one session. I’d still consider a fresh loop for independent tasks with clear, automated checks.
 
 ## Core Concept
 
@@ -34,7 +44,7 @@ Every iteration:
 - **Circuit Breakers:** Automatically stops on consecutive failures or lack of progress.
 - **Stateless Iterations:** Each run starts with a fresh process to prevent context drift.
 
-## Quick Start
+## Original setup instructions
 
 ### Using `just` (Recommended)
 
@@ -45,7 +55,7 @@ Every iteration:
 2. **Configure:** Fill in `ralph/PROJECT.md`, `ralph/SPEC.md`, and `ralph/PLAN.md`.
 3. **Run:**
    ```bash
-   ./ralph/ralph.sh --max 20 --max-total-cost 5.00 --dangerous
+   ./ralph/ralph.sh --max 20 --max-total-cost 5.00
    ```
 
 ### Manual Setup
@@ -57,7 +67,7 @@ Every iteration:
    - Seed your initial checklist in `PLAN.md` (based on `PLAN.md.template`).
 3. **Execute:**
    ```bash
-   ./ralph/ralph.sh --max 20 --max-total-cost 5.00 --dangerous
+   ./ralph/ralph.sh --max 20 --max-total-cost 5.00
    ```
 
 ## Repository Structure
